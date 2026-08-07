@@ -1,0 +1,22 @@
+from pysast.parser import parse
+from pysast.finding import Finding
+
+def test_should_report_finding_for_eval_is_used():
+    # Given
+    code = "eval(user_input)"
+
+    # When
+    ast_tree = parse(code)
+
+    engine = RuleEngine()
+    engine.visit(ast_tree)
+
+    # Then
+    assert engine.findings == [
+        Finding(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            line=1,
+            column=0
+        )
+    ]
