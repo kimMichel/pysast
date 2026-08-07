@@ -1,0 +1,18 @@
+import yaml
+from pathlib import Path
+from pysast.models.rule import Rule
+
+class RuleLoader:
+    def load_rules(self, rules_dir: Path) -> list[Rule]:
+        rules = []
+        for rule_file in rules_dir.glob("*.yml"):
+            with open(rule_file, "r", encoding="utf-8") as f:
+                rule_data = yaml.safe_load(f)
+                rule = Rule(
+                    rule_id=rule_data["id"],
+                    message=rule_data["message"],
+                    node=rule_data["pattern"]["node"],
+                    function=rule_data["pattern"]["function"]
+                )
+                rules.append(rule)
+        return rules

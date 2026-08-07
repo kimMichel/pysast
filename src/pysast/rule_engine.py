@@ -1,5 +1,5 @@
 import ast
-from pysast.finding import Finding
+from pysast.models.finding import Finding
 
 class RuleEngine(ast.NodeVisitor):
     def __init__(self):

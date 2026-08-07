@@ -1,5 +1,5 @@
 from pysast.parser import parse
-from pysast.finding import Finding
+from pysast.models.finding import Finding
 from pysast.rule_engine import RuleEngine
 
 def test_should_report_finding_for_eval_is_used():
@@ -34,3 +34,4 @@ def test_should_not_report_finding_if_found_nothing():
 
     # Then
     assert engine.findings == []
+
