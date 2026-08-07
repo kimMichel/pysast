@@ -7,6 +7,9 @@ name = "pysast"
 version = "0.1.0"
 description = "A lightweight static appliaction security testing engine written in Python."
 requires-python = ">=3.12"
+dependencies = [
+	"PyYAML>=6.0",
+]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
