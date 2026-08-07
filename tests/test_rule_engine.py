@@ -21,3 +21,16 @@ def test_should_report_finding_for_eval_is_used():
             column=0
         )
     ]
+
+def test_should_not_report_finding_if_found_nothing():
+    # Given
+    code = "print('Hello, world!')"
+
+    # When
+    ast_tree = parse(code)
+
+    engine = RuleEngine()
+    engine.visit(ast_tree)
+
+    # Then
+    assert engine.findings == []
