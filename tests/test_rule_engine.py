@@ -1,5 +1,6 @@
 from pysast.parser import parse
 from pysast.finding import Finding
+from pysast.rule_engine import RuleEngine
 
 def test_should_report_finding_for_eval_is_used():
     # Given
