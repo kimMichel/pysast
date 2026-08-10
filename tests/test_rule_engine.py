@@ -1,6 +1,7 @@
 from pysast.parser import parse
 from pysast.models.finding import Finding
 from pysast.rule_engine import RuleEngine
+from pysast.models.rule import Rule
 
 def test_should_report_finding_for_eval_is_used():
     # Given
@@ -9,7 +10,16 @@ def test_should_report_finding_for_eval_is_used():
     # When
     ast_tree = parse(code)
 
-    engine = RuleEngine()
+    rules = [
+        Rule(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            node="Call",
+            function="eval"
+        )
+    ]
+
+    engine = RuleEngine(rules=rules)
     engine.visit(ast_tree)
 
     # Then
@@ -28,6 +38,17 @@ def test_should_not_report_finding_if_found_nothing():
 
     # When
     ast_tree = parse(code)
+
+    rules = [
+        Rule(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            node="Call",
+            function="eval"
+        )
+    ]
+
+    engine = RuleEngine(rules=rules)
 
     engine = RuleEngine()
     engine.visit(ast_tree)
