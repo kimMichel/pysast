@@ -92,3 +92,24 @@ def test_should_not_report_finding_if_found_nothing():
     # Then
     assert engine.findings == []
 
+def test_should_not_report_finding_for_attribute_call():
+    # Given
+    code = "obj.eval(user_input)"
+
+    # When
+    ast_tree = parse(code)
+
+    rules = [
+        Rule(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            node="Call",
+            function="eval"
+        )
+    ]
+
+    engine = RuleEngine(rules=rules)
+    engine.visit(ast_tree)
+
+    # Then
+    assert engine.findings == []
