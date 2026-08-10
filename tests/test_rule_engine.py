@@ -32,6 +32,44 @@ def test_should_report_finding_for_eval_is_used():
         )
     ]
 
+def test_should_report_findings_for_all_eval_calls():
+    # Given
+    code = """
+eval(user_input)
+eval(admin_input)
+"""
+
+    # When
+    ast_tree = parse(code)
+
+    rules = [
+        Rule(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            node="Call",
+            function="eval"
+        )
+    ]
+
+    engine = RuleEngine(rules=rules)
+    engine.visit(ast_tree)
+
+    # Then
+    assert engine.findings == [
+        Finding(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            line=2,
+            column=0
+        ),
+        Finding(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            line=3,
+            column=0
+        )
+    ]
+
 def test_should_not_report_finding_if_found_nothing():
     # Given
     code = "print('Hello, world!')"
@@ -49,8 +87,6 @@ def test_should_not_report_finding_if_found_nothing():
     ]
 
     engine = RuleEngine(rules=rules)
-
-    engine = RuleEngine()
     engine.visit(ast_tree)
 
     # Then
