@@ -1,3 +1,5 @@
+import pytest
+
 from pysast.models.finding import Finding
 from pysast.cli import main
 from pysast.cli import report_findings
@@ -73,3 +75,25 @@ def test_should_scan_file_and_print_findings(monkeypatch, capsys):
     assert captured.out == (
         "python-eval: Avoid using eval() at line 1, column 0\n"
     )
+
+
+def test_should_fail_when_no_arguments_are_provided(capsys):
+    # When / Then
+    with pytest.raises(SystemExit) as exc_info:
+        main([])
+
+    captured = capsys.readouterr()
+
+    assert exc_info.value.code == 2
+    assert "usage:" in captured.err
+
+
+def test_should_fail_when_rules_argument_is_missing(capsys):
+    # When / Then
+    with pytest.raises(SystemExit) as exc_info:
+        main(["example.py"])
+
+    captured = capsys.readouterr()
+
+    assert exc_info.value.code == 2
+    assert "--rules" in captured.err
