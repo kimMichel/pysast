@@ -1,6 +1,7 @@
 from pysast.models.finding import Finding
-from pysast import cli
+from pysast.cli import main
 from pysast.cli import report_findings
+
 
 def test_should_print_findings(capsys):
     # Given
