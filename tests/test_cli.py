@@ -1,0 +1,74 @@
+from pysast.models.finding import Finding
+from pysast import cli
+from pysast.cli import report_findings
+
+def test_should_print_findings(capsys):
+    # Given
+    findings = [
+        Finding(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            line=1,
+            column=0
+        )
+    ]
+
+    report_findings(findings)
+
+    captured = capsys.readouterr()
+
+    assert captured.out == "python-eval: Avoid using eval() at line 1, column 0\n"
+
+def test_should_print_multiple_findings(capsys):
+    # Given
+    findings = [
+        Finding(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            line=1,
+            column=0
+        ),
+        Finding(
+            rule_id="python-exec",
+            message="Avoid using exec()",
+            line=2,
+            column=4
+        )
+    ]
+
+    report_findings(findings)
+
+    captured = capsys.readouterr()
+
+    assert captured.out == (
+        "python-eval: Avoid using eval() at line 1, column 0\n"
+        "python-exec: Avoid using exec() at line 2, column 4\n"
+    )
+
+def test_should_scan_file_and_print_findings(monkeypatch, capsys):
+    # Given
+    findings = [
+        Finding(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            line=1,
+            column=0
+        )
+    ]
+
+    def fake_scan(source_file, rules_dir):
+        assert source_file == "example.py"
+        assert rules_dir == "rules"
+        return findings
+
+    monkeypatch.setattr("pysast.cli.scan", fake_scan)
+
+    # When
+    main(["example.py", "--rules", "rules"])
+
+    # Then
+    captured = capsys.readouterr()
+
+    assert captured.out == (
+        "python-eval: Avoid using eval() at line 1, column 0\n"
+    )
