@@ -1,0 +1,7 @@
+id: python-exec
+
+            message: Avoid using exec()
+
+            pattern:
+              node: Call
+              function: exec

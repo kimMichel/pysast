@@ -1,4 +1,5 @@
 import argparse
+from pathlib import Path
 
 from pysast.models.finding import Finding
 from pysast.scanner import scan
@@ -16,8 +17,8 @@ def main(args=None):
     parsed_args = parser.parse_args(args)
 
     findings = scan(
-        parsed_args.source_file,
-        parsed_args.rules
+        Path(parsed_args.source_file),
+        Path(parsed_args.rules)
     )
 
     report_findings(findings)

@@ -1,5 +1,6 @@
 import pytest
 
+from pathlib import Path
 from pysast.models.finding import Finding
 from pysast.cli import main
 from pysast.cli import report_findings
@@ -60,8 +61,8 @@ def test_should_scan_file_and_print_findings(monkeypatch, capsys):
     ]
 
     def fake_scan(source_file, rules_dir):
-        assert source_file == "example.py"
-        assert rules_dir == "rules"
+        assert source_file == Path("example.py")
+        assert rules_dir == Path("rules")
         return findings
 
     monkeypatch.setattr("pysast.cli.scan", fake_scan)

@@ -1,3 +1,4 @@
-name = input()
+user_input = input()
 
-eval(name)
+eval(user_input)
+exec(user_input)
