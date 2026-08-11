@@ -113,3 +113,46 @@ def test_should_not_report_finding_for_attribute_call():
 
     # Then
     assert engine.findings == []
+
+def test_should_report_finding_for_multiple_rules():
+    # Given
+    code = """
+eval(user_input)
+exec(admin_input)
+"""
+
+    # When
+    ast_tree = parse(code)
+    rules = [
+        Rule(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            node="Call",
+            function="eval"
+        ),
+        Rule(
+            rule_id="python-exec",
+            message="Avoid using exec()",
+            node="Call",
+            function="exec"
+        )
+    ]
+
+    engine = RuleEngine(rules=rules)
+    engine.visit(ast_tree)
+
+    # Then
+    assert engine.findings == [
+        Finding(
+            rule_id="python-eval",
+            message="Avoid using eval()",
+            line=2,
+            column=0
+        ),
+        Finding(
+            rule_id="python-exec",
+            message="Avoid using exec()",
+            line=3,
+            column=0
+        )
+    ]
