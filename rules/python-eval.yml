@@ -1,7 +1,5 @@
 id: python-eval
-
-            message: Avoid using eval()
-
-            pattern:
-              node: Call
-              function: eval
+message: Avoid using eval()
+pattern:
+  node: Call
+  function: eval
