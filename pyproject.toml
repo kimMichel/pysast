@@ -11,6 +11,9 @@ dependencies = [
 	"PyYAML>=6.0",
 ]
 
+[project.scripts]
+pysast = "pysast.cli:main"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 
