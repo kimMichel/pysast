@@ -98,3 +98,18 @@ def test_should_fail_when_rules_argument_is_missing(capsys):
 
     assert exc_info.value.code == 2
     assert "--rules" in captured.err
+
+def test_should_fail_when_source_file_does_not_exist(capsys):
+    # Given
+    source_file = "does-not-exist.py"
+    rules_dir = "rules"
+
+    # When / Then
+    with pytest.raises(SystemExit) as exc_info:
+        main([source_file, "--rules", rules_dir])
+
+    captured = capsys.readouterr()
+
+    assert exc_info.value.code == 1
+    assert "does-not-exist.py" in captured.err
+    assert "not found" in captured.err
