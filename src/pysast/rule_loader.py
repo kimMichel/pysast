@@ -5,6 +5,9 @@ from pysast.models.rule import Rule
 class RuleLoader:
     def load_rules(self, rules_dir: Path) -> list[Rule]:
         rules = []
+
+        if not rules_dir.exists() or not rules_dir.is_dir():
+            raise FileNotFoundError(2, "No such file or directory", str(rules_dir))
         for rule_file in rules_dir.glob("*.yml"):
             with open(rule_file, "r", encoding="utf-8") as f:
                 rule_data = yaml.safe_load(f)

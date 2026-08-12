@@ -22,9 +22,9 @@ def main(args=None):
             Path(parsed_args.source_file),
             Path(parsed_args.rules)
         )
-    except FileNotFoundError:
+    except FileNotFoundError as error:
         print(
-            f"Error: file '{parsed_args.source_file}' was not found.",
+            f"Error: '{error.filename}' was not found.",
             file=sys.stderr
         )
         raise SystemExit(1)
