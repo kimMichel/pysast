@@ -1,4 +1,5 @@
 import textwrap
+import pytest
 
 from pysast.models.rule import Rule
 from pysast.rule_loader import RuleLoader
@@ -92,3 +93,11 @@ def test_should_load_all_rules_from_directory_with_multiple_rule_files(tmp_path)
         node="Call",
         function="exec"
     ) in rules
+
+def test_should_raise_exception_when_rule_directory_does_not_exist(tmp_path):
+    # Given
+    rules_dir = tmp_path / "does-not-exist"
+
+    # When / Then
+    with pytest.raises(FileNotFoundError):
+        RuleLoader().load_rules(rules_dir)
