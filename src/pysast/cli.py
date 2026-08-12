@@ -1,6 +1,7 @@
 import argparse
-from pathlib import Path
+import sys
 
+from pathlib import Path
 from pysast.models.finding import Finding
 from pysast.scanner import scan
 
@@ -16,9 +17,16 @@ def main(args=None):
 
     parsed_args = parser.parse_args(args)
 
-    findings = scan(
-        Path(parsed_args.source_file),
-        Path(parsed_args.rules)
-    )
+    try:
+        findings = scan(
+            Path(parsed_args.source_file),
+            Path(parsed_args.rules)
+        )
+    except FileNotFoundError:
+        print(
+            f"Error: file '{parsed_args.source_file}' was not found.",
+            file=sys.stderr
+        )
+        raise SystemExit(1)
 
     report_findings(findings)
