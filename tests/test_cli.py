@@ -113,3 +113,20 @@ def test_should_fail_when_source_file_does_not_exist(capsys):
     assert exc_info.value.code == 1
     assert "does-not-exist.py" in captured.err
     assert "not found" in captured.err
+
+def test_should_fail_when_rules_directory_does_not_exist(tmp_path, capsys):
+    # Given
+    source_file = tmp_path / "example.py"
+    source_file.write_text("print('Hello, world!')")
+
+    rules_dir = tmp_path / "does-not-exist"
+
+    # When / Then
+    with pytest.raises(SystemExit) as exc_info:
+        main([str(source_file), "--rules", str(rules_dir)])
+
+    captured = capsys.readouterr()
+
+    assert exc_info.value.code == 1
+    assert str(rules_dir) in captured.err
+    assert "not found" in captured.err
