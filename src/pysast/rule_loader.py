@@ -1,6 +1,7 @@
 import yaml
 from pathlib import Path
 from pysast.models.rule import Rule
+from pysast.models.pattern import Pattern
 
 class RuleLoader:
     def load_rules(self, rules_dir: Path) -> list[Rule]:
@@ -14,8 +15,10 @@ class RuleLoader:
                 rule = Rule(
                     rule_id=rule_data["id"],
                     message=rule_data["message"],
-                    node=rule_data["pattern"]["node"],
-                    function=rule_data["pattern"]["function"]
+                    pattern=Pattern(
+                        node=rule_data["pattern"]["node"],
+                        function=rule_data["pattern"]["function"]
+                    )
                 )
                 rules.append(rule)
         return rules

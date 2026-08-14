@@ -3,6 +3,7 @@ from pysast.models.finding import Finding
 from pysast.rule_engine import RuleEngine
 from pysast.models.rule import Rule
 from pysast.rule_matcher import RuleMatcher
+from pysast.models.pattern import Pattern
 
 def test_should_report_finding_for_eval_is_used():
     # Given
@@ -14,8 +15,7 @@ def test_should_report_finding_for_eval_is_used():
         Rule(
             rule_id="python-eval",
             message="Avoid using eval()",
-            node="Call",
-            function="eval"
+            pattern=Pattern(node="Call", function="eval")
         )
     ]
 
@@ -50,8 +50,7 @@ eval(admin_input)
         Rule(
             rule_id="python-eval",
             message="Avoid using eval()",
-            node="Call",
-            function="eval"
+            pattern=Pattern(node="Call", function="eval")
         )
     ]
 
@@ -85,8 +84,7 @@ def test_should_not_report_finding_if_found_nothing():
         Rule(
             rule_id="python-eval",
             message="Avoid using eval()",
-            node="Call",
-            function="eval"
+            pattern=Pattern(node="Call", function="eval")
         )
     ]
 
@@ -107,8 +105,7 @@ def test_should_not_report_finding_for_attribute_call():
         Rule(
             rule_id="python-eval",
             message="Avoid using eval()",
-            node="Call",
-            function="eval"
+            pattern=Pattern(node="Call", function="eval")
         )
     ]
 
@@ -131,14 +128,12 @@ exec(admin_input)
         Rule(
             rule_id="python-eval",
             message="Avoid using eval()",
-            node="Call",
-            function="eval"
+            pattern=Pattern(node="Call", function="eval")
         ),
         Rule(
             rule_id="python-exec",
             message="Avoid using exec()",
-            node="Call",
-            function="exec"
+            pattern=Pattern(node="Call", function="exec")
         )
     ]
 

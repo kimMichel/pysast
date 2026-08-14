@@ -3,6 +3,7 @@ import pytest
 
 from pysast.models.rule import Rule
 from pysast.rule_loader import RuleLoader
+from pysast.models.pattern import Pattern
 
 def test_should_load_all_rules_from_directory(tmp_path):
     # Given
@@ -33,8 +34,10 @@ def test_should_load_all_rules_from_directory(tmp_path):
         Rule(
             rule_id="python-eval",
             message="Avoid using eval()",
-            node="Call",
-            function="eval"
+            pattern=Pattern(
+                node="Call",
+                function="eval"
+            )
         )
     ]
 
@@ -83,15 +86,19 @@ def test_should_load_all_rules_from_directory_with_multiple_rule_files(tmp_path)
     assert Rule(
         rule_id="python-eval",
         message="Avoid using eval()",
-        node="Call",
-        function="eval"
+        pattern=Pattern(
+            node="Call",
+            function="eval"
+        )
     ) in rules
 
     assert Rule(
         rule_id="python-exec",
         message="Avoid using exec()",
-        node="Call",
-        function="exec"
+        pattern=Pattern(
+            node="Call",
+            function="exec"
+        )
     ) in rules
 
 def test_should_raise_exception_when_rule_directory_does_not_exist(tmp_path):
