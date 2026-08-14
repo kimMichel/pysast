@@ -19,4 +19,13 @@ class RuleMatcher:
                 for alias in node.names
             )
 
+        if rule.pattern.node == "ImportFrom":
+            if node.module != rule.pattern.module:
+                return False
+
+            return any(
+                alias.name == rule.pattern.name
+                for alias in node.names
+            )
+
         return False
