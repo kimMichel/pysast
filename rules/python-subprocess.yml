@@ -1,0 +1,5 @@
+id: python-subprocess
+message: Avoid importing subprocess
+pattern:
+  node: Import
+  name: subprocess

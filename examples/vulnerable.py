@@ -1,4 +1,9 @@
-user_input = input()
+import subprocess
 
-eval(user_input)
-exec(user_input)
+from subprocess import Popen
+
+user_input = input("Enter something: ")
+
+result = eval(user_input)
+
+print(result)

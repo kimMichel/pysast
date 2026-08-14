@@ -1,0 +1,6 @@
+id: python-popen
+message: Avoid importing Popen from subprocess
+pattern:
+  node: ImportFrom
+  module: subprocess
+  name: Popen
