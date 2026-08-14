@@ -8,17 +8,30 @@ class RuleLoader:
         rules = []
 
         if not rules_dir.exists() or not rules_dir.is_dir():
-            raise FileNotFoundError(2, "No such file or directory", str(rules_dir))
+            raise FileNotFoundError(
+                2,
+                "No such file or directory",
+                rules_dir
+            )
+
         for rule_file in rules_dir.glob("*.yml"):
             with open(rule_file, "r", encoding="utf-8") as f:
                 rule_data = yaml.safe_load(f)
+
+                pattern_data = rule_data["pattern"]
+
+                pattern = Pattern(
+                    node=pattern_data["node"],
+                    function=pattern_data.get("function"),
+                    name=pattern_data.get("name")
+                )
+
                 rule = Rule(
                     rule_id=rule_data["id"],
                     message=rule_data["message"],
-                    pattern=Pattern(
-                        node=rule_data["pattern"]["node"],
-                        function=rule_data["pattern"]["function"]
-                    )
+                    pattern=pattern
                 )
+
                 rules.append(rule)
+
         return rules
