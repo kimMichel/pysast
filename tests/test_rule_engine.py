@@ -2,12 +2,12 @@ from pysast.parser import parse
 from pysast.models.finding import Finding
 from pysast.rule_engine import RuleEngine
 from pysast.models.rule import Rule
+from pysast.rule_matcher import RuleMatcher
 
 def test_should_report_finding_for_eval_is_used():
     # Given
     code = "eval(user_input)"
 
-    # When
     ast_tree = parse(code)
 
     rules = [
@@ -19,7 +19,11 @@ def test_should_report_finding_for_eval_is_used():
         )
     ]
 
-    engine = RuleEngine(rules=rules)
+    matcher = RuleMatcher()
+
+    engine = RuleEngine(rules=rules, matcher=matcher)
+
+    # When
     engine.visit(ast_tree)
 
     # Then
