@@ -144,3 +144,41 @@ def test_should_load_rule_with_import_pattern(tmp_path):
             )
         )
     ]
+
+def test_should_load_rule_with_import_from_pattern(tmp_path):
+    # Given
+    rules_dir = tmp_path / "rules"
+    rules_dir.mkdir()
+
+    rule_file = rules_dir / "python-popen.yml"
+    rule_file.write_text(
+        textwrap.dedent(
+            """
+            id: python-popen
+
+            message: Avoid importing Popen from subprocess
+
+            pattern:
+              node: ImportFrom
+              module: subprocess
+              name: Popen
+            """
+        ).strip()
+    )
+
+    # When
+    loader = RuleLoader()
+    rules = loader.load_rules(rules_dir)
+
+    # Then
+    assert rules == [
+        Rule(
+            rule_id="python-popen",
+            message="Avoid importing Popen from subprocess",
+            pattern=Pattern(
+                node="ImportFrom",
+                module="subprocess",
+                name="Popen"
+            )
+        )
+    ]
