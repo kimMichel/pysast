@@ -123,3 +123,78 @@ def test_should_match_import_when_target_is_not_first():
 
     # Then
     assert result is True
+
+def test_should_match_import_from_node_against_rule():
+    # Given
+    code = "from subprocess import Popen"
+    tree = ast.parse(code)
+
+    node = tree.body[0]
+
+    rule = Rule(
+        rule_id="python-subprocess",
+        message="Avoid importing Popen from subprocess",
+        pattern=Pattern(
+            node="ImportFrom",
+            module="subprocess",
+            name="Popen"
+        )
+    )
+
+    matcher = RuleMatcher()
+
+    # When
+    result = matcher.matches(rule, node)
+
+    # Then
+    assert result is True
+
+def test_should_not_match_different_import_from():
+    # Given
+    code = "from subprocess import PIPE"
+    tree = ast.parse(code)
+
+    node = tree.body[0]
+
+    rule = Rule(
+        rule_id="python-subprocess",
+        message="Avoid importing Popen from subprocess",
+        pattern=Pattern(
+            node="ImportFrom",
+            module="subprocess",
+            name="Popen"
+        )
+    )
+
+    matcher = RuleMatcher()
+
+    # When
+    result = matcher.matches(rule, node)
+
+    # Then
+    assert result is False
+
+def test_should_match_import_from_when_target_is_not_first():
+    # Given
+    code = "from subprocess import PIPE, Popen"
+    tree = ast.parse(code)
+
+    node = tree.body[0]
+
+    rule = Rule(
+        rule_id="python-popen",
+        message="Avoid importing Popen from subprocess",
+        pattern=Pattern(
+            node="ImportFrom",
+            module="subprocess",
+            name="Popen"
+        )
+    )
+
+    matcher = RuleMatcher()
+
+    # When
+    result = matcher.matches(rule, node)
+
+    # Then
+    assert result is True
