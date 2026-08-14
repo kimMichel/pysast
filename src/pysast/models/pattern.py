@@ -3,4 +3,5 @@ from dataclasses import dataclass
 @dataclass
 class Pattern:
     node: str
-    function: str
+    function: str | None = None
+    name: str | None = None
