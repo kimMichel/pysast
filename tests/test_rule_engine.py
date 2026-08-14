@@ -155,3 +155,39 @@ exec(admin_input)
             column=0
         )
     ]
+
+def test_should_report_finding_for_import():
+    # Given
+    code = "import subprocess"
+
+    ast_tree = parse(code)
+
+    rules = [
+        Rule(
+            rule_id="python-subprocess",
+            message="Avoid importing subprocess",
+            pattern=Pattern(
+                node="Import",
+                name="subprocess"
+            )
+        )
+    ]
+
+    matcher = RuleMatcher()
+    engine = RuleEngine(
+        rules=rules,
+        matcher=matcher
+    )
+
+    # When
+    engine.visit(ast_tree)
+
+    # Then
+    assert engine.findings == [
+        Finding(
+            rule_id="python-subprocess",
+            message="Avoid importing subprocess",
+            line=1,
+            column=0
+        )
+    ]
