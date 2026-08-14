@@ -1,8 +1,8 @@
 from dataclasses import dataclass
+from pysast.models.pattern import Pattern
 
 @dataclass
 class Rule:
     rule_id: str
     message: str
-    node: str
-    function: str
+    pattern: Pattern
