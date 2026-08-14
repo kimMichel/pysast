@@ -13,3 +13,10 @@ def test_should_create_pattern_of_import():
 
     # When/Then
     assert pattern == Pattern(node="Import", name="subprocess")
+
+def test_should_create_pattern_of_import_from():
+    # Given
+    pattern = Pattern(node="ImportFrom", module="subprocess", name="Popen")
+
+    # When/Then
+    assert pattern == Pattern(node="ImportFrom", module="subprocess", name="Popen")
