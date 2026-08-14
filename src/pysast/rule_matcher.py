@@ -13,4 +13,10 @@ class RuleMatcher:
 
             return node.func.id == rule.pattern.function
 
+        if rule.pattern.node == "Import":
+            return any(
+                alias.name == rule.pattern.name
+                for alias in node.names
+            )
+
         return False
