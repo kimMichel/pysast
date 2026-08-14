@@ -9,7 +9,7 @@ class RuleEngine(ast.NodeVisitor):
         self.rules = rules
         self.matcher = matcher
 
-    def visit_Call(self, node):
+    def generic_visit(self, node):
         for rule in self.rules:
             if self.matcher.matches(rule, node):
                 finding = Finding(
@@ -19,4 +19,5 @@ class RuleEngine(ast.NodeVisitor):
                     column=node.col_offset
                 )
                 self.findings.append(finding)
-        self.generic_visit(node)
+
+        super().generic_visit(node)
