@@ -55,7 +55,7 @@ eval(admin_input)
         )
     ]
 
-    engine = RuleEngine(rules=rules)
+    engine = RuleEngine(rules=rules, matcher=RuleMatcher())
     engine.visit(ast_tree)
 
     # Then
@@ -90,7 +90,7 @@ def test_should_not_report_finding_if_found_nothing():
         )
     ]
 
-    engine = RuleEngine(rules=rules)
+    engine = RuleEngine(rules=rules, matcher=RuleMatcher())
     engine.visit(ast_tree)
 
     # Then
@@ -112,7 +112,7 @@ def test_should_not_report_finding_for_attribute_call():
         )
     ]
 
-    engine = RuleEngine(rules=rules)
+    engine = RuleEngine(rules=rules, matcher=RuleMatcher())
     engine.visit(ast_tree)
 
     # Then
@@ -142,7 +142,7 @@ exec(admin_input)
         )
     ]
 
-    engine = RuleEngine(rules=rules)
+    engine = RuleEngine(rules=rules, matcher=RuleMatcher())
     engine.visit(ast_tree)
 
     # Then
