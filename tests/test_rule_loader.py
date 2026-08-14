@@ -108,3 +108,39 @@ def test_should_raise_exception_when_rule_directory_does_not_exist(tmp_path):
     # When / Then
     with pytest.raises(FileNotFoundError):
         RuleLoader().load_rules(rules_dir)
+
+def test_should_load_rule_with_import_pattern(tmp_path):
+    # Given
+    rules_dir = tmp_path / "rules"
+    rules_dir.mkdir()
+
+    rule_file = rules_dir / "python-subprocess.yml"
+    rule_file.write_text(
+        textwrap.dedent(
+            """
+            id: python-subprocess
+
+            message: Avoid importing subprocess
+
+            pattern:
+              node: Import
+              name: subprocess
+            """
+        ).strip()
+    )
+
+    # When
+    loader = RuleLoader()
+    rules = loader.load_rules(rules_dir)
+
+    # Then
+    assert rules == [
+        Rule(
+            rule_id="python-subprocess",
+            message="Avoid importing subprocess",
+            pattern=Pattern(
+                node="Import",
+                name="subprocess"
+            )
+        )
+    ]
