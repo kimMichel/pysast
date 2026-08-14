@@ -23,7 +23,8 @@ class RuleLoader:
                 pattern = Pattern(
                     node=pattern_data["node"],
                     function=pattern_data.get("function"),
-                    name=pattern_data.get("name")
+                    name=pattern_data.get("name"),
+                    module=pattern_data.get("module")
                 )
 
                 rule = Rule(
