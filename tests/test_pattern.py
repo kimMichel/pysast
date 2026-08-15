@@ -20,3 +20,18 @@ def test_should_create_pattern_of_import_from():
 
     # When/Then
     assert pattern == Pattern(node="ImportFrom", module="subprocess", name="Popen")
+
+def test_should_create_pattern_of_module_function_call():
+    # Given
+    pattern = Pattern(
+        node="Call",
+        module="subprocess",
+        function="run"
+    )
+
+    # When / Then
+    assert pattern == Pattern(
+        node="Call",
+        module="subprocess",
+        function="run"
+    )
