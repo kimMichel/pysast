@@ -1,5 +1,6 @@
 from pysast.models.pattern import Pattern
 from pysast.models.keyword_pattern import KeywordPattern
+from pysast.models.argument_pattern import ArgumentPattern
 
 def test_should_create_pattern():
     # Given
@@ -57,5 +58,26 @@ def test_should_create_pattern_with_keyword():
         keyword=KeywordPattern(
             name="shell",
             value=True
+        )
+    )
+
+def test_should_create_pattern_with_argument():
+    # Given
+    pattern = Pattern(
+        node="Call",
+        module="subprocess",
+        function="run",
+        argument=ArgumentPattern(
+            position=0
+        )
+    )
+
+    # When / Then
+    assert pattern == Pattern(
+        node="Call",
+        module="subprocess",
+        function="run",
+        argument=ArgumentPattern(
+            position=0
         )
     )
