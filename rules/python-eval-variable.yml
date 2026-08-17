@@ -1,0 +1,10 @@
+id: python-eval-variable
+
+message: Avoid using eval() with a variable
+
+pattern:
+  node: Call
+  function: eval
+  argument:
+    position: 0
+    node: Name
