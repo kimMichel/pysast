@@ -2,6 +2,7 @@ import yaml
 from pathlib import Path
 from pysast.models.rule import Rule
 from pysast.models.pattern import Pattern
+from pysast.models.keyword_pattern import KeywordPattern
 
 class RuleLoader:
     def load_rules(self, rules_dir: Path) -> list[Rule]:
@@ -20,11 +21,22 @@ class RuleLoader:
 
                 pattern_data = rule_data["pattern"]
 
+                keyword_data = pattern_data.get("keyword")
+
+                keyword = None
+
+                if keyword_data is not None:
+                    keyword = KeywordPattern(
+                        name=keyword_data["name"],
+                        value=keyword_data["value"]
+                    )
+
                 pattern = Pattern(
                     node=pattern_data["node"],
                     function=pattern_data.get("function"),
                     name=pattern_data.get("name"),
-                    module=pattern_data.get("module")
+                    module=pattern_data.get("module"),
+                    keyword=keyword
                 )
 
                 rule = Rule(

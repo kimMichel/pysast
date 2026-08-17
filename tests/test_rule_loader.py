@@ -4,6 +4,7 @@ import pytest
 from pysast.models.rule import Rule
 from pysast.rule_loader import RuleLoader
 from pysast.models.pattern import Pattern
+from pysast.models.keyword_pattern import KeywordPattern
 
 def test_should_load_all_rules_from_directory(tmp_path):
     # Given
@@ -179,6 +180,51 @@ def test_should_load_rule_with_import_from_pattern(tmp_path):
                 node="ImportFrom",
                 module="subprocess",
                 name="Popen"
+            )
+        )
+    ]
+
+def test_should_load_rule_with_keyword_pattern(tmp_path):
+    # Given
+    rules_dir = tmp_path / "rules"
+    rules_dir.mkdir()
+
+    rule_file = rules_dir / "python-subprocess-shell.yml"
+    rule_file.write_text(
+        textwrap.dedent(
+            """
+            id: python-subprocess-shell
+
+            message: Avoid subprocess.run with shell=True
+
+            pattern:
+              node: Call
+              module: subprocess
+              function: run
+              keyword:
+                name: shell
+                value: true
+            """
+        ).strip()
+    )
+
+    # When
+    loader = RuleLoader()
+    rules = loader.load_rules(rules_dir)
+
+    # Then
+    assert rules == [
+        Rule(
+            rule_id="python-subprocess-shell",
+            message="Avoid subprocess.run with shell=True",
+            pattern=Pattern(
+                node="Call",
+                module="subprocess",
+                function="run",
+                keyword=KeywordPattern(
+                    name="shell",
+                    value=True
+                )
             )
         )
     ]

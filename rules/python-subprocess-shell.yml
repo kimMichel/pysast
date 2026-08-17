@@ -1,0 +1,10 @@
+id: python-subprocess-shell
+message: Avoid subprocess.run with shell=True
+
+pattern:
+  node: Call
+  module: subprocess
+  function: run
+  keyword:
+    name: shell
+    value: true
