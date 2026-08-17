@@ -487,3 +487,59 @@ def test_should_not_match_when_argument_position_does_not_exist():
 
     # Then
     assert result is False
+
+def test_should_match_argument_with_expected_node():
+    # Given
+    code = "eval(user_input)"
+    tree = ast.parse(code)
+
+    node = tree.body[0].value
+
+    rule = Rule(
+        rule_id="python-eval",
+        message="Avoid using eval()",
+        pattern=Pattern(
+            node="Call",
+            function="eval",
+            argument=ArgumentPattern(
+                position=0,
+                node="Name"
+            )
+        )
+    )
+
+    matcher = RuleMatcher()
+
+    # When
+    result = matcher.matches(rule, node)
+
+    # Then
+    assert result is True
+
+def test_should_not_match_argument_with_different_node():
+    # Given
+    code = 'eval("1 + 1")'
+    tree = ast.parse(code)
+
+    node = tree.body[0].value
+
+    rule = Rule(
+        rule_id="python-eval",
+        message="Avoid using eval()",
+        pattern=Pattern(
+            node="Call",
+            function="eval",
+            argument=ArgumentPattern(
+                position=0,
+                node="Name"
+            )
+        )
+    )
+
+    matcher = RuleMatcher()
+
+    # When
+    result = matcher.matches(rule, node)
+
+    # Then
+    assert result is False

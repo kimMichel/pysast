@@ -3,6 +3,7 @@ from pathlib import Path
 from pysast.models.rule import Rule
 from pysast.models.pattern import Pattern
 from pysast.models.keyword_pattern import KeywordPattern
+from pysast.models.argument_pattern import ArgumentPattern
 
 class RuleLoader:
     def load_rules(self, rules_dir: Path) -> list[Rule]:
@@ -31,12 +32,23 @@ class RuleLoader:
                         value=keyword_data["value"]
                     )
 
+                argument_data = pattern_data.get("argument")
+
+                argument = None
+
+                if argument_data is not None:
+                    argument = ArgumentPattern(
+                        position=argument_data["position"],
+                        node=argument_data.get("node")
+                    )
+
                 pattern = Pattern(
                     node=pattern_data["node"],
                     function=pattern_data.get("function"),
                     name=pattern_data.get("name"),
                     module=pattern_data.get("module"),
-                    keyword=keyword
+                    keyword=keyword,
+                    argument=argument
                 )
 
                 rule = Rule(

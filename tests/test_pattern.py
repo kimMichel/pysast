@@ -81,3 +81,24 @@ def test_should_create_pattern_with_argument():
             position=0
         )
     )
+
+def test_should_create_pattern_with_argument_node():
+    # Given
+    pattern = Pattern(
+        node="Call",
+        function="eval",
+        argument=ArgumentPattern(
+            position=0,
+            node="Name"
+        )
+    )
+
+    # When / Then
+    assert pattern == Pattern(
+        node="Call",
+        function="eval",
+        argument=ArgumentPattern(
+            position=0,
+            node="Name"
+        )
+    )

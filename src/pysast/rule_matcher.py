@@ -47,6 +47,15 @@ class RuleMatcher:
                 if position >= len(node.args):
                     return False
 
+                argument_node = node.args[position]
+                expected_node = rule.pattern.argument.node
+
+                if (
+                    expected_node is not None
+                    and type(argument_node).__name__ != expected_node
+                ):
+                    return False
+
             return True
 
         if rule.pattern.node == "Import":
