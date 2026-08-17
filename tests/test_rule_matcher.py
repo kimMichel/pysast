@@ -4,6 +4,7 @@ from pysast.models.rule import Rule
 from pysast.rule_matcher import RuleMatcher
 from pysast.models.pattern import Pattern
 from pysast.models.keyword_pattern import KeywordPattern
+from pysast.models.argument_pattern import ArgumentPattern
 
 def test_should_match_call_node_against_rule():
     # Given
@@ -376,6 +377,106 @@ def test_should_not_match_call_without_required_keyword():
                 name="shell",
                 value=True
             )
+        )
+    )
+
+    matcher = RuleMatcher()
+
+    # When
+    result = matcher.matches(rule, node)
+
+    # Then
+    assert result is False
+
+def test_should_match_call_with_argument_at_position():
+    # Given
+    code = "eval(user_input)"
+    tree = ast.parse(code)
+
+    node = tree.body[0].value
+
+    rule = Rule(
+        rule_id="python-eval",
+        message="Avoid using eval()",
+        pattern=Pattern(
+            node="Call",
+            function="eval",
+            argument=ArgumentPattern(position=0)
+        )
+    )
+
+    matcher = RuleMatcher()
+
+    # When
+    result = matcher.matches(rule, node)
+
+    # Then
+    assert result is True
+
+def test_should_not_match_call_without_argument_at_position():
+    # Given
+    code = "eval()"
+    tree = ast.parse(code)
+
+    node = tree.body[0].value
+
+    rule = Rule(
+        rule_id="python-eval",
+        message="Avoid using eval()",
+        pattern=Pattern(
+            node="Call",
+            function="eval",
+            argument=ArgumentPattern(position=0)
+        )
+    )
+
+    matcher = RuleMatcher()
+
+    # When
+    result = matcher.matches(rule, node)
+
+    # Then
+    assert result is False
+
+def test_should_match_argument_at_specific_position():
+    # Given
+    code = "some_function(first, second)"
+    tree = ast.parse(code)
+
+    node = tree.body[0].value
+
+    rule = Rule(
+        rule_id="test-rule",
+        message="Test argument",
+        pattern=Pattern(
+            node="Call",
+            function="some_function",
+            argument=ArgumentPattern(position=1)
+        )
+    )
+
+    matcher = RuleMatcher()
+
+    # When
+    result = matcher.matches(rule, node)
+
+    # Then
+    assert result is True
+
+def test_should_not_match_when_argument_position_does_not_exist():
+    # Given
+    code = "some_function(first)"
+    tree = ast.parse(code)
+
+    node = tree.body[0].value
+
+    rule = Rule(
+        rule_id="test-rule",
+        message="Test argument",
+        pattern=Pattern(
+            node="Call",
+            function="some_function",
+            argument=ArgumentPattern(position=1)
         )
     )
 
