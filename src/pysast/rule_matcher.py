@@ -8,10 +8,40 @@ class RuleMatcher:
             return False
 
         if rule.pattern.node == "Call":
-            if not isinstance(node.func, ast.Name):
+            if isinstance(node.func, ast.Name):
+                if rule.pattern.module is not None:
+                    return False
+
+                if node.func.id != rule.pattern.function:
+                    return False
+
+            elif isinstance(node.func, ast.Attribute):
+                if not isinstance(node.func.value, ast.Name):
+                    return False
+
+                if node.func.value.id != rule.pattern.module:
+                    return False
+
+                if node.func.attr != rule.pattern.function:
+                    return False
+
+            else:
                 return False
 
-            return node.func.id == rule.pattern.function
+            if rule.pattern.keyword is not None:
+                for keyword in node.keywords:
+                    if keyword.arg != rule.pattern.keyword.name:
+                        continue
+
+                    if (
+                        isinstance(keyword.value, ast.Constant)
+                        and keyword.value.value == rule.pattern.keyword.value
+                    ):
+                        return True
+
+                return False
+
+            return True
 
         if rule.pattern.node == "Import":
             return any(
@@ -29,3 +59,4 @@ class RuleMatcher:
             )
 
         return False
+
